@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موقع أسعد</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+}
+
+body{
+background:linear-gradient(-45deg,#0f2027,#203a43,#2c5364,#1c92d2);
+background-size:400% 400%;
+animation:bg 10s ease infinite;
+color:white;
+overflow-x:hidden;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+nav{
+position:fixed;
+top:15px;
+left:50%;
+transform:translateX(-50%);
+display:flex;
+gap:10px;
+padding:10px 15px;
+background:rgba(0,0,0,.25);
+backdrop-filter:blur(12px);
+border-radius:50px;
+z-index:999;
+width:95%;
+max-width:700px;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+nav button{
+border:none;
+background:transparent;
+color:white;
+padding:8px 15px;
+border-radius:20px;
+cursor:pointer;
+font-size:15px;
+}
+
+nav button.active{
+background:white;
+color:#203a43;
+}
+
+/* الرئيسية */
+.hero{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:130px 20px 40px;
+}
+
+/* صورتك */
+.profile-box{
+width:230px;
+height:230px;
+border-radius:50%;
+overflow:hidden;
+margin-bottom:30px;
+border:5px solid rgba(255,255,255,.18);
+box-shadow:0 0 45px rgba(255,255,255,.25);
+animation:float 3s ease-in-out infinite;
+}
+
+.profile-box img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-12px);}
+}
+
+h1{
+font-size:48px;
+font-weight:900;
+line-height:1.5;
+margin-bottom:15px;
+}
+
+p{
+font-size:18px;
+max-width:650px;
+margin-bottom:30px;
+opacity:.9;
+}
+
+.hero button{
+padding:12px 25px;
+margin:5px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+font-weight:bold;
+font-size:18px;
+}
+
+.btn1{
+background:white;
+color:#203a43;
+}
+
+.btn2{
+background:transparent;
+border:2px solid white;
+color:white;
+}
+
+section{
+display:none;
+padding:140px 20px;
+text-align:center;
+min-height:100vh;
+}
+
+.active{
+display:block;
+}
+
+.card{
+display:inline-block;
+background:rgba(255,255,255,.1);
+padding:20px;
+margin:10px;
+border-radius:15px;
+width:180px;
+font-size:20px;
+}
+
+footer{
+text-align:center;
+padding:30px;
+opacity:.6;
+}
+
+@media(max-width:768px){
+
+h1{
+font-size:34px;
+}
+
+p{
+font-size:16px;
+}
+
+.profile-box{
+width:170px;
+height:170px;
+}
+
+nav button{
+font-size:14px;
+padding:7px 12px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<button class="active" onclick="showSection('home',this)">الرئيسية</button>
+<button onclick="showSection('about',this)">عني</button>
+<button onclick="showSection('skills',this)">مهاراتي</button>
+<button onclick="showSection('contact',this)">تواصل</button>
+</nav>
+
+<div id="home" class="hero active">
+
+<div class="profile-box">
+<img src="file_00000000754c7243a3157a597fed7aa6.png" alt="صورتي">
+</div>
+
+<h1>مرحباً بك في موقع أسعد</h1>
+
+<p>
+هنا رح تلاقي لمسة بسيطة من البرمجة،
+شوية أفكار، ومحاولة نخلي الأشياء تشتغل بدون ما تنهار.
+</p>
+
+<div>
+<button class="btn1" onclick="showSection('about',navBtns[1])">تعرف علي</button>
+<button class="btn2" onclick="showSection('skills',navBtns[2])">مهاراتي</button>
+</div>
+
+</div>
+
+<section id="about">
+<h2>عني</h2>
+<p>أنا أسعد، مطور مواقع ومحب للتصميم والبرمجة وصناعة أفكار جديدة.</p>
+</section>
+
+<section id="skills">
+<h2>مهاراتي</h2>
+<div class="card">HTML</div>
+<div class="card">CSS</div>
+<div class="card">JavaScript</div>
+</section>
+
+<section id="contact">
+<h2>تواصل</h2>
+<p>إذا عندك فكرة مشروع أو موقع أنا موجود.</p>
+</section>
+
+<footer>
+© 2026 - موقع أسعد
+</footer>
+
+<script>
+const navBtns=document.querySelectorAll("nav button");
+
+function showSection(id,btn){
+
+document.querySelectorAll(".hero,section").forEach(sec=>{
+sec.classList.remove("active");
+});
+
+document.getElementById(id).classList.add("active");
+
+navBtns.forEach(b=>{
+b.classList.remove("active");
+});
+
+btn.classList.add("active");
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+}
+</script>
+
+</body>
+</html>
